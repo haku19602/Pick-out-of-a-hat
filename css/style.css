@@ -1,0 +1,387 @@
+body {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 320px;
+  /* min-height: 100dvh; */
+  padding: 40px 20px;
+  margin: 0;
+
+  background: #ecdbc2;
+  font-family: 'Fredoka One', 'Courier New', Courier, monospace
+}
+
+/* ========== #title ========== */
+/* #title {
+  background: linear-gradient(45deg, #bb4040 42%, #84a88b 58%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+#title>h1, #title>h2 {
+  text-align: center;
+  margin: 0;
+}
+
+#title>h1 {
+  font-size: 2.7em;
+}
+
+#title>h2 {
+  font-size: 1.4em;
+} */
+
+/* ========== #main ========== */
+#main {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 重置按鈕 */
+#main>.reset {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin: 20px auto;
+
+  cursor: pointer;
+  opacity: 1;
+  transition: 2s ease;
+}
+
+/* ---------- 彈跳視窗 ---------- */
+dialog {
+  border: none;
+  box-shadow: 0 4px 15px 5px rgba(0, 0, 0, 0.5);
+
+  font-size: 18px;
+  text-align: center;
+  background: #fff;
+}
+
+/* 重置確認視窗 */
+.reset-dialog {
+  width: 180px;
+  border-radius: 30px;
+  padding: 30px;
+  letter-spacing: 0.5px;
+}
+.reset-dialog>p {
+  font-size: 18px;
+  margin-top: 0;
+}
+.dialog-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 5px;
+}
+.dialog-buttons>button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button#confirm-reset {
+  background: #bb4040;
+  color: white;
+}
+button#cancel-reset {
+  background: #d9d9d9;
+  color: #151515;
+}
+
+/* 開始提示視窗 */
+.start-dialog {
+  width: 240px;
+  border-radius: 10px;
+  padding: 20px;
+
+  font-weight: 900;
+
+  opacity: 1;
+  transition: opacity 1s ease;
+  letter-spacing: 0.5px;
+}
+.start-dialog.fade-out {
+  opacity: 0;
+}
+.start-dialog>h3 {
+  font-size: 22px;
+  color: #838a72;
+}
+.start-dialog>p {
+  color: #151515;
+}
+.start-dialog>h5 {
+  color: #151515;
+}
+.start-dialog>button {
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: #838a72;
+  cursor: pointer;
+}
+
+/* 結束提示視窗 */
+.end-dialog {
+  width: 240px;
+  border-radius: 10px;
+  padding: 30px 20px;
+
+  background: linear-gradient(45deg, #bb4040 25%, #84a88b 75%);
+
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+.end-dialog.fade-out {
+  opacity: 0;
+}
+.end-dialog>p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+}
+.end-dialog>img {
+  width: 120px;
+  /* height: 100px; */
+  padding: 20px;
+}
+
+/* ---------- 輸入區 ---------- */
+#main>.input_div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  box-sizing: border-box;
+  width: 85%;
+  max-width: 380px;
+  height: 220px;
+  border-radius: 50px;
+  border: 4px double #565a4d;
+  padding: 10px;
+  box-shadow: 0 0 15px 3px #565a4d;
+}
+
+input {
+  box-sizing: border-box;
+  height: 50px;
+  border-radius: 25px;
+  border: 2px solid #84a88b;
+  padding: 0;
+
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+input::placeholder {
+  color: #84a88b;
+}
+
+input#people {
+  width: 210px;
+
+  /* color: #84a88b; */
+  background: none;
+
+  /* 移除 input 原生上下鍵 */
+  -moz-appearance: textfield; /* 適用於 Firefox */
+  -webkit-appearance: none;   /* 適用於 Chrome 和 Safari */
+  appearance: none;           /* 適用於支持標準的瀏覽器 */
+}
+/* 移除 input 原生上下鍵 */
+input#people::-webkit-inner-spin-button, 
+#people::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input#ready {
+  width: 85px;
+
+  color: #151515;
+  background: #84a88b;
+  cursor: pointer;
+}
+
+/* ---------- 卡片區 ---------- */
+#main>#cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* 全部卡片共同樣式 */
+#main>#cards>.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+
+  font-weight: 900;
+  color: #838a72;
+  border: 3px dashed #565a4d;
+  opacity: 1;
+  transition: 2s ease;
+}
+/* 生成動畫樣式 */
+#main>#cards>.card.fade-in,
+#main>.reset.fade-in {
+  opacity: 0;
+}
+/* 數字卡片 */
+#main>#cards>.card:not(.extra-card) {
+  font-size: 66px;
+  perspective: 500px;
+}
+/* 餘數卡片 */
+#main>#cards>.card.extra-card {
+  text-align: center;
+  font-size: 22px;
+}
+
+/* 數字卡片的蓋子 - 開啟狀態 */
+#main>#cards>.card:not(.extra-card)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+
+  transform-origin: left;
+  transition: 1s ease;
+  transform: rotateY(-90deg);
+}
+/* 數字卡片的蓋子 - 關閉狀態 */
+#main>#cards>.card.card-close:not(.extra-card)::after {
+  cursor: pointer;
+  transform: rotateY(0deg);
+}
+/* 蓋子背景圖 */
+.card.bg-1:not(.extra-card)::after {
+  background: url(../img/card_bg-1.png), #B53333;
+}
+.card.bg-2:not(.extra-card)::after {
+  background: url(../img/card_bg-2.png), #B3C8B2;
+}
+.card.bg-3:not(.extra-card)::after {
+  background: #c4bea3;
+}
+
+/* 數字卡片的蓋子 - 隱藏狀態 */
+#main>#cards>.card.hide-after::after {
+  opacity: 0;
+}
+
+/* ---------- loading 圖片 ---------- */
+.loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+}
+
+.loading>img {
+  width: 300px;
+}
+
+/* [ ++++++++++++++++++++ 平板 425px 以上 ++++++++++++++++++++ ] */
+@media (min-width: 425px) {
+  body {
+    padding: 60px 30px;
+  }
+
+  /* ========== #title ========== */
+  h1 {
+    font-size: 3.2em;
+  }
+  
+  h2 {
+    font-size: 1.7em;
+  }
+
+  /* ---------- 卡片區 ---------- */
+  #main>#cards {
+    gap: 10px;
+  }
+  
+  #main>#cards>.card:not(.extra-card) {
+    font-size: 80px;
+    perspective: 600px;
+    border-radius: 25px;
+  }
+  
+  #main>#cards>.card.extra-card {
+    font-size: 28px;
+    border-radius: 25px;
+  }
+
+  /* 數字卡片的蓋子 - 開啟狀態 */
+  #main>#cards>.card:not(.extra-card)::after {
+    border-radius: 25px;
+  }
+}
+
+/* [ ++++++++++++++++++++ 平板 590px 以上 ++++++++++++++++++++ ] */
+@media (min-width: 590px) {
+  /* ---------- 卡片區 ---------- */
+  #main>#cards>.card:not(.extra-card) {
+    font-size: 100px;
+    perspective: 700px;
+  }
+  
+  #main>#cards>.card.extra-card {
+    font-size: 40px;
+  }
+
+  #main>.reset {
+    margin: 30px auto;
+  }
+}
+
+/* [ ++++++++++++++++++++ 電腦版 1025px 以上 ++++++++++++++++++++ ] */
+@media (min-width: 1025px) {
+  /* ---------- 卡片區 ---------- */
+  #main>#cards {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    max-width: 1025px;
+    gap: 15px;
+  }
+
+  #main>#cards>.card:not(.extra-card) {
+    perspective: 800px;
+  }
+}
