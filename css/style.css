@@ -376,7 +376,7 @@ input#ready {
 @media (min-width: 1025px) {
   /* ---------- 卡片區 ---------- */
   #main>#cards {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    /* grid-template-columns: 1fr 1fr 1fr 1fr; */
     max-width: 1025px;
     gap: 15px;
   }
